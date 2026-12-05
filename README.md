@@ -8,7 +8,7 @@ Everything lives under a single project root and runs locally by default.
 
 ## Status
 
-Phase 1 in progress.
+Phase 1 and Phase 2 core modules are complete (`v0.1.0`, `196` passing pytest tests).
 
 - [x] Task 1 - Scaffold project root + full PARA+Agent directory tree (`aos init`)
 - [x] Task 2 - Config + secrets + model registry (GGUF -> Ollama import helper)
