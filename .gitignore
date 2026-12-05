@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets / config
+.env
+.env.*
+!.env.example
+
+# Runtime data (created by `aos init`)
+data/
+logs/
+scratch/
+.aos/
+*.Modelfile
+
+# Local launch helpers
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Pytest / tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

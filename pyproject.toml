@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-knowledge-os"
+version = "0.1.0"
+description = "Local Agentic Knowledge OS - a local-first, agentic second brain (Obsidian PARA+Agent vault, model router, semantic search)."
+requires-python = ">=3.11"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Nikunj Pasricha" }]
+keywords = ["knowledge-management", "agents", "obsidian", "para", "local-first"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/clicknikx/agentic-knowledge-os"
+Repository = "https://github.com/clicknikx/agentic-knowledge-os"
+
+[project.optional-dependencies]
+# Kept intentionally light for Phase 1 Task 1 so the scaffold/tests run with no
+# heavy or networked dependencies. Later tasks add their own extras.
+dev = ["pytest>=8.0"]
+llm = ["litellm>=1.40"]
+web = ["crawl4ai>=0.3"]
+broad = ["browser-use>=0.1"]
+vector = ["lancedb>=0.5", "pyarrow>=12"]
+media = ["faster-whisper>=1.0", "yt-dlp>=2024.1"]
+voice = ["kokoro>=0.3", "soundfile>=0.12", "sounddevice>=0.4"]
+hud = ["fastapi>=0.110", "uvicorn>=0.29", "websockets>=12"]
+
+[project.scripts]
+aos = "aos.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Allow `import aos` in tests without requiring an editable install.
+pythonpath = ["src"]
+addopts = "-ra"

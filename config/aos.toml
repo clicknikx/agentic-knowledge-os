@@ -1,0 +1,54 @@
+[workspace]
+name = "Agentic Knowledge OS"
+
+[models]
+default_head = "gemma4-uncensored:latest"
+heavy_head = "gemma-4-12b-uncensored:latest"
+mid_head = "gemma4-uncensored:latest"
+embedding = "nomic-embed-text"
+
+[models.providers.ollama]
+kind = "ollama"
+base_url = "http://localhost:11434"
+
+[models.providers.openai]
+kind = "openai"
+api_key_env = "OPENAI_API_KEY"
+
+[models.providers.openrouter]
+kind = "openai_compatible"
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "OPENROUTER_API_KEY"
+
+[models.providers.omniroute]
+kind = "openai_compatible"
+base_url = "http://localhost:20128/v1"
+api_key_env = "OMNIROUTE_API_KEY"
+
+[[models.registry]]
+id = "gemma4-uncensored:latest"
+provider = "ollama"
+model = "gemma4-uncensored:latest"
+role = "head"
+local = true
+
+[[models.registry]]
+id = "gemma-4-12b-uncensored:latest"
+provider = "ollama"
+model = "gemma-4-12b-uncensored:latest"
+role = "heavy"
+local = true
+
+[[models.registry]]
+id = "nomic-embed-text"
+provider = "ollama"
+model = "nomic-embed-text"
+role = "embedding"
+local = true
+
+[sources]
+compliant_tier_enabled = true
+social_flagged_tier_enabled = false
+
+[tts]
+engine = "kokoro"
